@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive Learning Platform</title>
+    
+    <style>
+        * { 
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      background: #ff8c00;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card h1{
+        margin-bottom: 0.5rem;
+      color: #ff8c00;
+    }
+      
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #0e0d0d;
+        }
+        .section {
+            background-color: #8ea4b8;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input[type="file"], button {
+            margin-top: 10px;
+        }
+        button {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4338ca;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Adaptive Learning Platform</h1>
+
+    <!-- Document Upload Section -->
+    <div class="section">
+        <h2>Upload Study Material</h2>
+        <input type="file" id="fileInput" />
+        <br/>
+        <button onclick="processDocument()">Process Document</button>
+    </div>
+
+    <!-- Document Processing Results -->
+    <div class="section" id="processingSection" style="display: none;">
+        <h2>Document Summary</h2>
+        <p id="summaryText">Summary will appear here after processing.</p>
+
+        <h2>Automated Questions</h2>
+        <pre id="questionsText">Questions will appear here after processing.</pre>
+    </div>
+
+    <!-- Progress Analytics Section -->
+    <div class="section" id="progressSection" style="display: none;">
+        <h2>Progress Analytics</h2>
+        <p id="analyticsText">Your progress stats will be displayed here.</p>
+    </div>
+
+    <!-- Study Recommendations -->
+    <div class="section" id="recommendationsSection" style="display: none;">
+        <h2>Study Recommendations</h2>
+        <ul id="recommendationsList">
+            <li>Recommendation 1</li>
+            <li>Recommendation 2</li>
+        </ul>
+    </div>
+
+    <script>
+        function processDocument() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files.length) {
+                alert("Please select a file first.");
+                return;
+            }
+
+            // Mock processing - in real app, this would call the backend API
+            document.getElementById('processingSection').style.display = 'block';
+            document.getElementById('summaryText').textContent = "This is a generated summary of your uploaded document.";
+            document.getElementById('questionsText').textContent = "1. What is the main topic?\n2. Explain key concepts.\n3. Describe practical applications.";
+
+            document.getElementById('progressSection').style.display = 'block';
+            document.getElementById('analyticsText').textContent = "You have completed 40% of the course. Keep going!";
+
+            document.getElementById('recommendationsSection').style.display = 'block';
+            const list = document.getElementById('recommendationsList');
+            list.innerHTML = "";
+            const recommendations = [
+                "Review chapters 2 and 3.",
+                "Take practice quiz to test understanding.",
+                "Join study group for collaborative learning."
+            ];
+            recommendations.forEach(rec => {
+                const li = document.createElement("li");
+                li.textContent = rec;
+                list.appendChild(li);
+            });
+            
+        }
+        
+    </script>
+    <style>
+        * { 
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      background: #ff8c00;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        textarea, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #4338ca;
+        }
+        #chatBox {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fafafa;
+            border-radius: 5px;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #e0e7ff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Interaction Portal</h1>
+
+    <!-- Chat Section -->
+    <div class="section">
+        <h2>Live Chat</h2>
+        <div id="chatBox"></div>
+        <textarea id="chatInput" placeholder="Type your message here..."></textarea>
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="section">
+        <h2>Feedback</h2>
+        <input type="text" id="feedbackName" placeholder="Your Name" />
+        <textarea id="feedbackText" placeholder="Your feedback here..."></textarea>
+        <button onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+
+    <!-- Ask a Question -->
+    <div class="section">
+        <h2>Ask a Question</h2>
+        <input type="text" id="questionName" placeholder="Your Name" />
+        <textarea id="questionText" placeholder="Type your question here..."></textarea>
+        <button onclick="submitQuestion()">Submit Question</button>
+    </div>
+
+    <script>
+        // Chat interaction
+        function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const text = chatInput.value.trim();
+            if (!text) {
+                alert("Please enter a message.");
+                return;
+            }
+            const chatBox = document.getElementById('chatBox');
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.textContent = "You: " + text;
+            chatBox.appendChild(msg);
+            chatInput.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Simulate response
+            setTimeout(() => {
+                const response = document.createElement('div');
+                response.className = 'message';
+                response.style.backgroundColor = "#d1fae5";
+                response.textContent = "System: Thanks for sharing your thoughts!";
+                chatBox.appendChild(response);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+
+        // Feedback interaction
+        function submitFeedback() {
+            const name = document.getElementById('feedbackName').value.trim();
+            const feedback = document.getElementById('feedbackText').value.trim();
+            if (!name || !feedback) {
+                alert("Please fill in both fields.");
+                return;
+            }
+            alert("Thank you, " + name + "! Your feedback has been received.");
+            document.getElementById('feedbackName').value = "";
+            document.getElementById('feedbackText').value = "";
+        }
+
+        // Question submission
+        function submitQuestion() {
+            const name = document.getElementById('questionName').value.trim();
+            const question = document.getElementById('questionText').value.trim();
+            if (!name || !question) {
+                alert("Please fill in both fields.");
+                return;
+            }
+            alert("Thank you, " + name + "! Your question has been submitted.");
+            document.getElementById('questionName').value = "";
+            document.getElementById('questionText').value = "";
+        }
+    </script>
+
+</body>
+</html>
+
+    </style>
+
+</body>
+</html>
